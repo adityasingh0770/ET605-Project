@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, type ReactElement } from "react";
+import { useState, useMemo, useRef } from "react";
 import { parseCrossSectionIndex } from "@/lib/practiceBank";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Cylinder, Cone, Edges } from "@react-three/drei";

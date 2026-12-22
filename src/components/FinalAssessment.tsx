@@ -16,7 +16,7 @@ export function FinalAssessment() {
   const [started, setStarted] = useState(false);
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
   const [chosenIndex, setChosenIndex] = useState<number | null>(null);
-  const startRef = useRef(Date.now());
+  const startRef = useRef(0); // set when each question is shown (effect below)
   const busyRef = useRef(false);
 
   const q = FINAL_ASSESSMENT_ITEMS[index];
