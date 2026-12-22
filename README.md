@@ -103,7 +103,7 @@ npm run build
 npm start
 ```
 
-Lint with `npm run lint`.
+Lint with `npm run lint`. It currently reports 4 React Compiler errors (`set-state-in-effect`, plus one `purity` case in an event handler). These are performance and style rules, not build failures, and are left as-is to avoid changing behaviour in the deployed app.
 
 ## Project structure
 
