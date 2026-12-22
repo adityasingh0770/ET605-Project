@@ -12,14 +12,13 @@ import { AppLogo } from "@/components/AppLogo";
 
 export function SessionClient({ sessionIdParam }: { sessionIdParam: string }) {
   const router = useRouter();
-  const [sessionStartTime] = useState(Date.now());
+  const [sessionStartTime] = useState(() => Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
 
   const {
     sessionId,
     studentId,
-    studentName,
     sessionStatus,
     sessionStage,
     currentConcept,

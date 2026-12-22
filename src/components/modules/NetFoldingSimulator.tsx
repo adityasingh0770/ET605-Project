@@ -113,6 +113,14 @@ function AnimatedCube({ folding, onFoldComplete }: { folding: boolean; onFoldCom
   const groupRef = useRef<THREE.Group>(null);
   const progressRef = useRef(0);
   const completedRef = useRef(false);
+  // Fold progress (0 -> 1) lives in state so each animation frame re-renders the
+  // faces; reading progressRef during render left the fold frozen.
+  const [t, setT] = useState(0);
+  const [prevFolding, setPrevFolding] = useState(folding);
+  if (folding !== prevFolding) {
+    setPrevFolding(folding);
+    setT(0);
+  }
 
   useEffect(() => {
     progressRef.current = 0;
@@ -122,6 +130,7 @@ function AnimatedCube({ folding, onFoldComplete }: { folding: boolean; onFoldCom
   useFrame((_, delta) => {
     if (!folding || completedRef.current) return;
     progressRef.current = Math.min(progressRef.current + delta * 0.8, 1);
+    setT(progressRef.current);
     if (progressRef.current >= 1 && !completedRef.current) {
       completedRef.current = true;
       onFoldComplete();
@@ -139,7 +148,7 @@ function AnimatedCube({ folding, onFoldComplete }: { folding: boolean; onFoldCom
           [0, 0, 1],   // front
           [0, 0, -1],  // back
           [0, 0, -2],  // far back (bottom when folded)
-        ].map(([x, y, z], i) => (
+        ].map(([x, , z], i) => (
           <mesh key={i} position={[x * 1.05, 0, z * 1.05]}>
             <boxGeometry args={[1, 0.08, 1]} />
             <meshStandardMaterial color="#6366f1" roughness={0.3} metalness={0.1} />
@@ -151,7 +160,6 @@ function AnimatedCube({ folding, onFoldComplete }: { folding: boolean; onFoldCom
   }
 
   // Animated fold: interpolate from flat to cube
-  const t = progressRef.current;
   const angle = (t * Math.PI) / 2; // 0 → π/2
 
   return (

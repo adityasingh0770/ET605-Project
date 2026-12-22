@@ -49,7 +49,7 @@ const HOVER_TIP_STORAGE = "its-3d-interaction-tip-v1";
 export function LearningSession() {
   const router = useRouter();
   const [sessionStartTime] = useState(() => Date.now());
-  const [questionStartTime, setQuestionStartTime] = useState(Date.now());
+  const [questionStartTime, setQuestionStartTime] = useState(() => Date.now());
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [moduleUi, setModuleUi] = useState<"theory" | "practice">("theory");
   const [retryNonce, setRetryNonce] = useState(0);

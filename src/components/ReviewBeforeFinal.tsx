@@ -18,7 +18,7 @@ export function ReviewBeforeFinal() {
   const studentId = useSessionStore((s) => s.studentId);
   const sessionStage = useSessionStore((s) => s.sessionStage);
 
-  const startRef = useRef(Date.now());
+  const startRef = useRef(0); // set when each item is shown (effect below)
 
   const item = queue[0];
   const who = (studentName || studentId || "there").trim();
